@@ -1,5 +1,5 @@
 pkgname=radar-bin
-pkgver=1.22.1
+pkgver=1.22.2
 pkgrel=1
 pkgdesc="Kubernetes visibility desktop app — topology, traffic, and Helm management"
 arch=('x86_64')
@@ -10,7 +10,7 @@ provides=('radar-desktop')
 conflicts=('radar-desktop')
 options=('!strip' '!debug')
 source=("https://github.com/skyhook-io/radar/releases/download/v$pkgver/radar-desktop_v${pkgver}_linux_amd64.deb")
-sha256sums=('8f30f50e7016b325c536333fe4bc43e8b7af4f3c2ad9278a8a5a79e766346230')
+sha256sums=('dbcb83ec2c945de7344998c2acad1b840c266c183be1b44b64ce4b5e4222669c')
 
 package() {
   bsdtar -xf data.tar.gz -C "$pkgdir"
