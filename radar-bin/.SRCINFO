@@ -1,6 +1,6 @@
 pkgbase = radar-bin
 	pkgdesc = Kubernetes visibility desktop app — topology, traffic, and Helm management
-	pkgver = 1.22.2
+	pkgver = 1.23.0
 	pkgrel = 1
 	url = https://github.com/skyhook-io/radar
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = radar-bin
 	conflicts = radar-desktop
 	options = !strip
 	options = !debug
-	source = https://github.com/skyhook-io/radar/releases/download/v1.22.2/radar-desktop_v1.22.2_linux_amd64.deb
-	sha256sums = dbcb83ec2c945de7344998c2acad1b840c266c183be1b44b64ce4b5e4222669c
+	source = https://github.com/skyhook-io/radar/releases/download/v1.23.0/radar-desktop_v1.23.0_linux_amd64.deb
+	sha256sums = 7c5ac376c09cb43df50dfb9bce20ca5eb229f7b438b127c070a25af2dd6a5769
 
 pkgname = radar-bin
