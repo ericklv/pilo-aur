@@ -1,6 +1,6 @@
 pkgbase = zlack-bin
 	pkgdesc = A lightweight Slack desktop client built with Tauri
-	pkgver = 2.1.0
+	pkgver = 2.2.0
 	pkgrel = 1
 	url = https://github.com/ericklv/zlack
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = zlack-bin
 	conflicts = zlack
 	options = !strip
 	options = !debug
-	source = https://github.com/ericklv/zlack/releases/download/v2.1.0/Zlack_2.1.0_amd64.deb
-	sha256sums = fb958e282eb09477ace26eb82ec8a0a6599c6f02c0f8be75ed1f4c74feae15c8
+	source = https://github.com/ericklv/zlack/releases/download/v2.2.0/Zlack_2.2.0_amd64.deb
+	sha256sums = 7d3ba5054cf7e8744c1d4ab03ada7488f9972e3288224b8aa164907979750b6a
 
 pkgname = zlack-bin
