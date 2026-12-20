@@ -1,6 +1,6 @@
 pkgname=fetch-git
 _pkgname=fetch
-pkgver=2.3.0.r63.g3430aa9
+pkgver=2.3.0.r64.gd983a6a
 pkgrel=1
 pkgdesc="An animated 3D fetch tool for your terminal"
 arch=('x86_64')
