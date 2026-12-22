@@ -1,5 +1,5 @@
 pkgname=radar-bin
-pkgver=1.24.1
+pkgver=1.24.2
 pkgrel=1
 pkgdesc="Kubernetes visibility desktop app — topology, traffic, and Helm management"
 arch=('x86_64')
