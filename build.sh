@@ -9,11 +9,14 @@
 # packages.txt: "<dir> <owner/repo>" tracks upstream releases;
 #               "<dir> -" builds a VCS package at its latest commit;
 #               "<dir> latest.sh" takes the version printed by <dir>/latest.sh
+#
+# Each architecture has its own release, named after it. Packages whose
+# PKGBUILD arch=() doesn't include the host architecture are skipped.
 
 set -euo pipefail
 
 REPO_NAME=void
-TAG=x86_64
+TAG=$(uname -m)
 OUT="$PWD/out"
 DRY_RUN=${DRY_RUN:-0}
 
@@ -33,6 +36,14 @@ as_builder() {
 KEYID=$(gpg --list-secret-keys --with-colons | awk -F: '/^fpr/{print $10; exit}')
 [ -n "$KEYID" ] || { echo "no secret GPG key available" >&2; exit 1; }
 export GPGKEY=$KEYID
+
+supports_arch() (
+  source "$1/PKGBUILD"
+  for a in "${arch[@]}"; do
+    if [ "$a" = any ] || [ "$a" = "$TAG" ]; then exit 0; fi
+  done
+  exit 1
+)
 
 mkdir -p "$OUT"
 
@@ -103,6 +114,10 @@ rm -f "$OUT/.built" "$OUT/.stale"
 failed=()
 while read -r dir upstream; do
   [ -z "$dir" ] || [[ $dir == \#* ]] && continue
+  if ! supports_arch "$dir"; then
+    log "$dir: not available for $TAG, skipping"
+    continue
+  fi
   set +e
   (set -e; process_pkg "$dir" "$upstream") </dev/null
   rc=$?

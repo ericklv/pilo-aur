@@ -19,8 +19,20 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-    container: archlinux:base-devel
+    strategy:
+      fail-fast: false
+      # one at a time: each job checks out what the previous one committed
+      max-parallel: 1
+      matrix:
+        include:
+          - runner: ubuntu-latest
+            image: archlinux:base-devel
+          # the official Arch image is amd64 only; pinned because this
+          # third-party image gets access to the signing key
+          - runner: ubuntu-24.04-arm
+            image: menci/archlinuxarm:base-devel@sha256:4bf586efc126560618f26d1b3b9f3ea42af2da2b23f2738594e92858beecc6ef
+    runs-on: ${{ matrix.runner }}
+    container: ${{ matrix.image }}
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
@@ -28,6 +40,8 @@ jobs:
       - run: pacman -Syu --noconfirm git github-cli jq pacman-contrib
 
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
 
       - name: Import signing key
         env:
