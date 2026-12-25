@@ -37,6 +37,10 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
+      # the arm runner's container can't apply pacman's Landlock/seccomp download sandbox
+      - if: runner.arch == 'ARM64'
+        run: sed -i 's/^#\(DisableSandbox\(Filesystem\|Syscalls\)\)$/\1/' /etc/pacman.conf
+
       - run: pacman -Syu --noconfirm git github-cli jq pacman-contrib
 
       - uses: actions/checkout@v4
