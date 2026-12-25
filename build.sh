@@ -107,7 +107,7 @@ process_pkg() {
   pkgname=$(sed -n 's/^pkgname=//p' "$pkgdir/PKGBUILD")
   while read -r old; do
     [ -n "$old" ] && [ "$old" != "$pkgfile" ] && [ "$old" != "$pkgfile.sig" ] && echo "$old" >> "$OUT/.stale"
-  done < <(grep -E "^$pkgname-[^-]+-[^-]+-[^-]+\.pkg\.tar\.zst(\.sig)?$" <<<"$assets" || true)
+  done < <(grep -E "^$pkgname-[^-]+-[^-]+-[^-]+\.pkg\.tar\.[^.]+(\.sig)?$" <<<"$assets" || true)
 }
 
 rm -f "$OUT/.built" "$OUT/.stale"

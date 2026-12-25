@@ -37,9 +37,12 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
-      # the arm runner's container can't apply pacman's Landlock/seccomp download sandbox
+      # arm image: container can't apply pacman's download sandbox, and keyring has no local master key
       - if: runner.arch == 'ARM64'
-        run: sed -i 's/^#\(DisableSandbox\(Filesystem\|Syscalls\)\)$/\1/' /etc/pacman.conf
+        run: |
+          sed -i 's/^#\(DisableSandbox\(Filesystem\|Syscalls\)\)$/\1/' /etc/pacman.conf
+          pacman-key --init
+          pacman-key --populate
 
       - run: pacman -Syu --noconfirm git github-cli jq pacman-contrib
 
