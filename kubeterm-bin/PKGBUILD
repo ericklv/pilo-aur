@@ -1,5 +1,5 @@
 pkgname=kubeterm-bin
-pkgver=2.8.4
+pkgver=2.8.8
 pkgrel=1
 pkgdesc="Kubernetes monitoring and management desktop client"
 arch=('x86_64')
@@ -10,7 +10,7 @@ provides=('kubeterm')
 conflicts=('kubeterm')
 options=('!strip' '!debug')
 source=("https://github.com/kbterm/kubeterm/releases/download/v$pkgver/kubeterm-$pkgver-x86_64.deb")
-sha256sums=('c91447d6e7a4fbbe49e64ebdd828b21c4c20bff60c206824a14d2f21e76eee93')
+sha256sums=('3f65912a8488a60c45fc28db033deea02a7285ee0cfc08790f6695311aec3788')
 
 package() {
   bsdtar -xf data.tar.zst -C "$pkgdir"
