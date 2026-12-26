@@ -19,6 +19,7 @@ REPO_NAME=void
 TAG=$(uname -m)
 OUT="$PWD/out"
 DRY_RUN=${DRY_RUN:-0}
+SOURCES_PENDING=75 # process_pkg exit code: release found but its assets aren't downloadable
 
 log() { printf '\033[1;32m==>\033[0m %s\n' "$*"; }
 
@@ -87,7 +88,10 @@ process_pkg() {
     if [ -n "$latest" ] && [ "$latest" != "$current" ]; then
       log "$dir: $current -> $latest"
       sed -i "s/^$var=.*/$var=$latest/; s/^pkgrel=.*/pkgrel=1/" "$pkgdir/PKGBUILD"
-      as_builder "$pkgdir" "updpkgsums && makepkg --printsrcinfo > .SRCINFO"
+      # upstream sometimes tags before uploading assets: soft-skip, next run retries
+      if ! as_builder "$pkgdir" "updpkgsums && makepkg --printsrcinfo > .SRCINFO"; then
+        exit "$SOURCES_PENDING"
+      fi
     fi
   fi
 
@@ -122,12 +126,15 @@ while read -r dir upstream; do
   (set -e; process_pkg "$dir" "$upstream") </dev/null
   rc=$?
   set -e
-  if [ $rc != 0 ]; then
+  if [ $rc = "$SOURCES_PENDING" ]; then
+    log "$dir: new release has no downloadable sources yet, skipping"
+    echo "::warning::$dir: new upstream release has no downloadable sources yet"
+  elif [ $rc != 0 ]; then
     log "$dir: FAILED (exit $rc), skipping"
     failed+=("$dir")
-    # drop a half-done bump so the next run retries from a clean recipe
-    git checkout -- "$dir" 2>/dev/null || true
   fi
+  # drop a half-done bump so the next run retries from a clean recipe
+  [ $rc = 0 ] || git checkout -- "$dir" 2>/dev/null || true
 done < packages.txt
 
 mapfile -t built < <(cat "$OUT/.built" 2>/dev/null)
